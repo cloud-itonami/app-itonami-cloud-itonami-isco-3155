@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TechnicianCredentialRecord } from './TechnicianCredentialRecord.js';
+import type { Isco3155SchemeEntry } from './Isco3155SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaintenanceLogEntry {
+export namespace Isco3155Receipt {
   export type PropertyKeys =
-    | 'activityDescription'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyCritical'
-    | 'logReference'
-    | 'shiftEndTimestamp'
-    | 'shiftStartTimestamp'
-    | 'technicianBadgeId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly technicianRecords: $SingleLinkAccessor<TechnicianCredentialRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3155SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace MaintenanceLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace MaintenanceLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyCritical'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSafetyCritical: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogReference'
+     *   display name: 'ReceiptId'
      */
-    readonly logReference: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEndTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEndTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStartTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly shiftStartTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianBadgeId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly technicianBadgeId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace MaintenanceLogEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaintenanceLogEntry, MaintenanceLogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3155Receipt, Isco3155Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceLogEntry.Props = keyof MaintenanceLogEntry.Props,
-  > = $Osdk.Instance<MaintenanceLogEntry, OPTIONS, K>;
+    K extends keyof Isco3155Receipt.Props = keyof Isco3155Receipt.Props,
+  > = $Osdk.Instance<Isco3155Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceLogEntry.Props = keyof MaintenanceLogEntry.Props,
+    K extends keyof Isco3155Receipt.Props = keyof Isco3155Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaintenanceLogEntry extends $ObjectTypeDefinition {
+export interface Isco3155Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaintenanceLogEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3155Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaintenanceLogEntry.ObjectSet;
-    props: MaintenanceLogEntry.Props;
-    linksType: MaintenanceLogEntry.Links;
-    strictProps: MaintenanceLogEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MaintenanceLogEntry';
-    description: 'A documentation record of maintenance activity performed by qualified electronics technicians on ATC radar, communications, or navigation equipment.';
-    displayName: 'Maintenance Log Entry';
+    objectSet: Isco3155Receipt.ObjectSet;
+    props: Isco3155Receipt.Props;
+    linksType: Isco3155Receipt.Links;
+    strictProps: Isco3155Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3155Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3155.';
+    displayName: 'ISCO-3155 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface MaintenanceLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      technicianRecords: $ObjectMetadata.Link<TechnicianCredentialRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3155SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      activityDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface MaintenanceLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface MaintenanceLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyCritical'
+       *   display name: 'OntologyVerificationState'
        */
-      isSafetyCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogReference'
+       *   display name: 'ReceiptId'
        */
-      logReference: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEndTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStartTimestamp'
+       *   display name: 'RootCid'
        */
-      shiftStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianBadgeId'
+       *   display name: 'SchemeEntryId'
        */
-      technicianBadgeId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface MaintenanceLogEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaintenanceLogEntry';
+    rid: 'ri.Isco3155Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaintenanceLogEntry = {
+export const Isco3155Receipt = {
   type: 'object',
-  apiName: 'MaintenanceLogEntry',
+  apiName: 'Isco3155Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaintenanceLogEntry',
+    rid: 'ri.Isco3155Receipt',
   },
-} satisfies MaintenanceLogEntry & { internalDoNotUseMetadata: { rid: string } } as MaintenanceLogEntry;
+} satisfies Isco3155Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3155Receipt;
